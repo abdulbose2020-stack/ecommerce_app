@@ -1,27 +1,56 @@
 # E-commerce App UI
 
-A mobile e-commerce user interface built with Flutter and Dart.
+A Flutter shopping-interface project featuring a local product catalogue, product details, favourites, a shopping cart, and a basic checkout flow.
 
-This project showcases my practical work in mobile app development, including Flutter layouts, reusable widgets, and designing a shopping interface.
+## Features
 
-## Technologies Used
+- Browse a locally defined product catalogue with product images.
+- Search products by title.
+- Filter products by Electronics, Fashion, Shoes, and Watches.
+- Open a product details page with its image, price, and description.
+- Add products to the cart and increase or decrease item quantities.
+- Remove cart items and calculate the cart total.
+- Add and remove favourites.
+- Navigate between Home, Favorites, Cart, and Profile sections.
+- Enter name, phone number, and delivery address in the checkout form.
 
-- Flutter
-- Dart
+## Checkout scope
 
-## Project Focus
+The checkout screen validates that the three form fields are filled, displays an order-success dialog, and clears the in-memory cart. It is a UI demonstration only: there is no payment gateway, order API, server-side order creation, or persistent customer/order storage.
 
-The current focus of this project is the mobile app user interface and its reusable components.
+## Tech stack
 
-## Getting Started
+- Flutter and Dart
+- Riverpod for cart and favourites state
+- Material widgets
+- Bundled product images in `assets/images/`
 
-To run this project locally:
+## Run locally
 
-1. Clone this repository.
-2. Open the project in VS Code or Android Studio.
-3. Run `flutter pub get`.
-4. Run `flutter run`.
+1. Install the [Flutter SDK](https://docs.flutter.dev/get-started/install).
+2. Clone the repository and open the project root.
+3. Install dependencies:
 
-## Developer
+   ```bash
+   flutter pub get
+   ```
 
-Mobile App Developer | Flutter & Dart
+4. Run on an emulator or connected device:
+
+   ```bash
+   flutter run
+   ```
+
+## Project structure
+
+- `lib/data/products.dart` — local product catalogue.
+- `lib/models/` — product and cart-item models.
+- `lib/providers/cart_provider.dart` — cart operations and derived item-count/total providers.
+- `lib/providers/favorites_provider.dart` — favourites state.
+- `lib/screens/` — home, product details, cart, checkout, favourites, profile, and navigation screens.
+- `lib/theme/app_theme.dart` — application theme.
+- `assets/images/` — product images referenced by the catalogue.
+
+## Project status
+
+This project demonstrates Flutter UI composition, navigation, local assets, and Riverpod state management. Cart and favourites state are in memory and reset when the app process restarts; backend integration and real checkout are not implemented.
