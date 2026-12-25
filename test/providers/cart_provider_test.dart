@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ecommerce_app/models/product.dart';
 import 'package:ecommerce_app/providers/cart_provider.dart';
@@ -17,14 +18,20 @@ Product makeProduct({
 }
 
 void main() {
+  late ProviderContainer container;
   late CartNotifier cart;
 
   setUp(() {
-    cart = CartNotifier();
+    container = ProviderContainer();
+    cart = container.read(cartProvider.notifier);
+  });
+
+  tearDown(() {
+    container.dispose();
   });
 
   test('starts with an empty cart', () {
-    expect(cart.build(), isEmpty);
+    expect(container.read(cartProvider), isEmpty);
   });
 
   test('adds a product with quantity one', () {
@@ -32,9 +39,9 @@ void main() {
 
     cart.addItem(product);
 
-    expect(cart.state, hasLength(1));
-    expect(cart.state.single.product.id, product.id);
-    expect(cart.state.single.quantity, 1);
+    expect(container.read(cartProvider), hasLength(1));
+    expect(container.read(cartProvider).single.product.id, product.id);
+    expect(container.read(cartProvider).single.quantity, 1);
   });
 
   test('adding an existing product increases its quantity', () {
@@ -43,8 +50,8 @@ void main() {
 
     cart.addItem(product);
 
-    expect(cart.state, hasLength(1));
-    expect(cart.state.single.quantity, 2);
+    expect(container.read(cartProvider), hasLength(1));
+    expect(container.read(cartProvider).single.quantity, 2);
   });
 
   test('increases and decreases quantity without going below one', () {
@@ -54,11 +61,11 @@ void main() {
     cart.increaseQuantity(product.id);
     cart.decreaseQuantity(product.id);
 
-    expect(cart.state.single.quantity, 1);
+    expect(container.read(cartProvider).single.quantity, 1);
 
     cart.decreaseQuantity(product.id);
 
-    expect(cart.state.single.quantity, 1);
+    expect(container.read(cartProvider).single.quantity, 1);
   });
 
   test('removes only the selected product', () {
@@ -68,8 +75,8 @@ void main() {
 
     cart.removeItem(1);
 
-    expect(cart.state, hasLength(1));
-    expect(cart.state.single.product.id, 2);
+    expect(container.read(cartProvider), hasLength(1));
+    expect(container.read(cartProvider).single.product.id, 2);
   });
 
   test('clears every item', () {
@@ -79,15 +86,11 @@ void main() {
 
     cart.clearCart();
 
-    expect(cart.state, isEmpty);
+    expect(container.read(cartProvider), isEmpty);
   });
 
   test('calculates item count and total price from cart contents', () {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    final notifier = container.read(cartProvider.notifier);
-
-    notifier
+    cart
       ..addItem(makeProduct(id: 1, price: 100))
       ..addItem(makeProduct(id: 2, price: 50))
       ..increaseQuantity(1);
