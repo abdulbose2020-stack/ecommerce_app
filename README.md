@@ -54,3 +54,13 @@ The checkout screen validates that the three form fields are filled, displays an
 ## Project status
 
 This project demonstrates Flutter UI composition, navigation, local assets, and Riverpod state management. Cart and favourites state are in memory and reset when the app process restarts; backend integration and real checkout are not implemented.
+
+## Licensing and image assets
+
+The original project source code is licensed under the MIT License; see
+[LICENSE](LICENSE). The product photographs and other image files in
+`assets/images/` are excluded from that code licence. They are included with
+permission from their respective rights holders, and remain subject to those
+owners' terms. The MIT licence does not grant permission to reuse, redistribute,
+or modify those images. Contact the relevant rights holder for separate
+permission before reusing them.
