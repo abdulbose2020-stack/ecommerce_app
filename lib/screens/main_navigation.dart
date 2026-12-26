@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/cart_provider.dart';
 import 'home_page.dart';
 import 'favorites_page.dart';
-import 'cart_screen.dart';
+import 'cart_page.dart';
 import 'profile_page.dart';
 
 class MainNavigation extends ConsumerStatefulWidget {
@@ -27,7 +27,7 @@ class _MainNavigationState extends ConsumerState<MainNavigation> {
         children: [
           const HomePage(),
           const FavoritesPage(),
-          const CartScreen(),
+          const CartPage(),
           const ProfilePage(),
         ],
       ),
