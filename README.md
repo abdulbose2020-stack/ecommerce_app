@@ -2,6 +2,20 @@
 
 A Flutter shopping-interface project featuring a local product catalogue, product details, favourites, a shopping cart, and a basic checkout flow.
 
+**Author:** Abdullahi Ahmad Bose
+
+## Screenshots
+
+The screenshots below show the app's main shopping and profile interfaces.
+
+| Home / Product Catalogue | Product Details |
+| --- | --- |
+| ![Home screen](screenshots/01-home.png) | ![Product details screen](screenshots/02-product-details.png) |
+
+| Shopping Cart | Profile |
+| --- | --- |
+| ![Shopping cart screen](screenshots/03-cart.png) | ![Profile screen](screenshots/04-profile.png) |
+
 ## Features
 
 - Browse a locally defined product catalogue with product images.
