@@ -32,7 +32,7 @@ void main() {
 
     expect(find.text(products.first.title), findsOneWidget);
     expect(find.text('1'), findsOneWidget);
-    expect(find.text('#${products.first.price.toStringAsFixed(2)}'), findsOneWidget);
+    expect(find.text('#${products.first.price}'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.add_circle));
     await tester.pumpAndSettle();
@@ -47,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1'), findsOneWidget);
-    expect(find.text('#${products.first.price.toStringAsFixed(2)}'), findsOneWidget);
+    expect(find.text('#${products.first.price}'), findsOneWidget);
   });
 
   testWidgets('removing the final product returns to the empty-cart state', (tester) async {
