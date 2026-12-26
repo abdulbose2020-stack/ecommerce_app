@@ -5,8 +5,8 @@ import 'package:ecommerce_app/screens/home_page.dart';
 
 void main() {
   testWidgets('filters products by search text', (tester) async {
-    await tester.view.setPhysicalSize(const Size(1000, 1600));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1000, 1600);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
@@ -24,8 +24,8 @@ void main() {
   });
 
   testWidgets('filters products by category and clears the filter when tapped again', (tester) async {
-    await tester.view.setPhysicalSize(const Size(1000, 1600));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(1000, 1600);
+    tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
