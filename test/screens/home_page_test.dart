@@ -14,7 +14,7 @@ void main() {
       const ProviderScope(child: MaterialApp(home: HomePage())),
     );
 
-    expect(find.text('Google Pixel 11 Pro'), findsOneWidget);
+    expect(find.text('iPhone 17 Pro Max'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'Google Pixel');
     await tester.pumpAndSettle();
